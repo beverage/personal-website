@@ -24,6 +24,7 @@ const baseProjects = [
 			'Gemini',
 			'MCP',
 			'OpenTelemetry',
+			'Grafana',
 		],
 		imageUrl: '/images/portfolio/levelang-placeholder.svg',
 		previewVideos: [

@@ -50,3 +50,9 @@ commit-msg-temp.txt
 # starfield capture temp directories
 .starfield-frames
 .starfield-blended
+
+# starfield capture output (13MB, regenerate with scripts/capture-starfield.mjs)
+starfield-loop.gif
+
+# claude code machine-local settings
+.claude/settings.local.json

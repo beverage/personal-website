@@ -7,6 +7,9 @@ import React from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { PortfolioScroll } from '../PortfolioScroll'
 
+// The tracker has its own async data and interaction tests.
+vi.mock('../GitHubContributions', () => ({ GitHubContributions: () => null }))
+
 // Mock framer-motion to avoid animation complexities in tests
 vi.mock('framer-motion', () => ({
 	motion: {

@@ -1,0 +1,53 @@
+.github-contributions .react-activity-calendar__scroll-container {
+	scrollbar-width: thin;
+	scrollbar-color: #0e7490 transparent;
+}
+
+.github-contributions a[data-date] {
+	outline: none;
+}
+
+.github-contributions a[data-date]:is(:hover, :focus-visible) rect {
+	stroke: #ecfeff;
+	stroke-width: 2px;
+}
+
+.react-activity-calendar__tooltip {
+	z-index: 100;
+	max-width: calc(100vw - 24px);
+	border: 1px solid #155e75;
+	border-radius: 6px;
+	background: #07151c;
+	padding: 6px 10px;
+	color: #cffafe;
+	font-family: var(--font-exo2), sans-serif;
+	font-size: 13px;
+	pointer-events: none;
+}
+
+/* Keep the project navigation clear of the fixed footer on short desktops. */
+@media (min-width: 640px) and (max-height: 680px) {
+	.projects-overview {
+		padding-top: 0;
+	}
+
+	.projects-overview h1 {
+		margin-bottom: 12px;
+		font-size: 3.5rem;
+		line-height: 1;
+	}
+
+	.projects-overview-description {
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+
+	.projects-overview .github-contributions {
+		margin-top: 16px;
+		padding: 12px;
+	}
+
+	.github-contributions-header {
+		margin-bottom: 12px;
+	}
+}

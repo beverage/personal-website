@@ -8,6 +8,7 @@ import { LANGUAGE_TRANSITION_CONFIG } from '@/types/transitions'
 import { AnimatePresence, motion } from 'framer-motion'
 import { BookOpen, ExternalLink, Github, Images } from 'lucide-react'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { GitHubContributions } from './GitHubContributions'
 import { HackathonResults } from './HackathonResults'
 import { MediaCarousel } from './MediaCarousel'
 import { NavigationArrow } from './NavigationArrows'
@@ -460,9 +461,9 @@ export const PortfolioScroll: React.FC<PortfolioScrollProps> = ({
 						ease: [0.25, 0.1, 0.25, 1],
 					}}
 				>
-					<div className="relative">
+					<div className="relative w-full max-w-4xl">
 						<motion.div
-							className="mx-auto max-w-5xl p-8 text-center"
+							className="projects-overview mx-auto w-full px-0 py-4 text-center sm:px-8 sm:pt-8 sm:pb-0"
 							initial={{ opacity: 0, y: 60, scale: 0.92 }}
 							whileInView={{ opacity: 1, y: 0, scale: 1 }}
 							viewport={{ once: false }}
@@ -497,7 +498,7 @@ export const PortfolioScroll: React.FC<PortfolioScrollProps> = ({
 										</span>
 									</motion.h1>
 									<motion.p
-										className="font-exo2 mx-auto max-w-2xl text-xl leading-relaxed text-white/90 sm:text-2xl"
+										className="projects-overview-description font-exo2 mx-auto max-w-2xl text-xl leading-relaxed text-white/90 sm:text-2xl"
 										initial={{ opacity: 0, y: 20 }}
 										whileInView={{ opacity: 1, y: 0 }}
 										viewport={{ once: false }}
@@ -507,6 +508,16 @@ export const PortfolioScroll: React.FC<PortfolioScrollProps> = ({
 									</motion.p>
 								</motion.div>
 							</AnimatePresence>
+							<div
+								style={{
+									opacity: heroTextVisible ? 1 : 0,
+									transition: `opacity ${LANGUAGE_TRANSITION_CONFIG.textDuration}ms ease-in-out`,
+								}}
+							>
+								<GitHubContributions
+									active={currentScrollIndex === 0 && heroTextVisible}
+								/>
+							</div>
 						</motion.div>
 
 						{/* Down Arrow and Back Button - Just below hero content container */}
@@ -514,7 +525,7 @@ export const PortfolioScroll: React.FC<PortfolioScrollProps> = ({
 							{currentScrollIndex === 0 && projects.length > 0 && (
 								<motion.div
 									key="hero-down-arrow"
-									className="pointer-events-auto absolute top-full left-1/2 mt-4 -translate-x-1/2"
+									className="pointer-events-auto relative mx-auto mt-4 w-fit"
 									initial={{ opacity: 0, y: 10 }}
 									animate={{
 										opacity: 1,

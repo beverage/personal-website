@@ -91,5 +91,31 @@
 				}
 			}
 		}
+	},
+	"githubContributions": {
+		"title": "GitHub contributions",
+		"totalLastYear": "{{count}} contributions in the past year",
+		"daySingular": "{{count}} contribution on {{date}}",
+		"dayPlural": "{{count}} contributions on {{date}}",
+		"viewDay": "View this day on GitHub",
+		"viewProfile": "View on GitHub",
+		"loading": "Loading GitHub activity…",
+		"error": "GitHub activity is unavailable right now.",
+		"retry": "Try again",
+		"empty": "No contribution data for this period.",
+		"months": [
+			"Jan",
+			"Feb",
+			"Mar",
+			"Apr",
+			"May",
+			"Jun",
+			"Jul",
+			"Aug",
+			"Sep",
+			"Oct",
+			"Nov",
+			"Dec"
+		]
 	}
 }

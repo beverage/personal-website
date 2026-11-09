@@ -91,5 +91,31 @@
 				}
 			}
 		}
+	},
+	"githubContributions": {
+		"title": "Contributions GitHub",
+		"totalLastYear": "{{count}} contributions au cours des 12 derniers mois",
+		"daySingular": "{{count}} contribution le {{date}}",
+		"dayPlural": "{{count}} contributions le {{date}}",
+		"viewDay": "Voir cette journée sur GitHub",
+		"viewProfile": "Voir sur GitHub",
+		"loading": "Chargement de l’activité GitHub…",
+		"error": "L’activité GitHub est indisponible pour le moment.",
+		"retry": "Réessayer",
+		"empty": "Aucune donnée de contribution pour cette période.",
+		"months": [
+			"janv.",
+			"févr.",
+			"mars",
+			"avr.",
+			"mai",
+			"juin",
+			"juil.",
+			"août",
+			"sept.",
+			"oct.",
+			"nov.",
+			"déc."
+		]
 	}
 }

@@ -25,13 +25,24 @@ export interface ProjectLink {
 	type: ProjectLinkType
 }
 
+export interface HackathonResult {
+	title: string
+	result: string
+	date: string
+	event: string
+	description: string
+	repositoryUrl: string
+	repositoryLabel: string
+}
+
 export interface Project {
 	id: string
 	title: string
 	description: string
 	longDescription: string
 	technologies: string[]
-	imageUrl: string
+	imageUrl?: string
+	hackathons?: HackathonResult[]
 	/** Optional array of video URLs for preview carousel (lower resolution) */
 	previewVideos?: string[]
 	/** Optional array of video URLs for expanded gallery modal (higher resolution) */

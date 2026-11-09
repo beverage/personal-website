@@ -8,6 +8,7 @@ import { LANGUAGE_TRANSITION_CONFIG } from '@/types/transitions'
 import { AnimatePresence, motion } from 'framer-motion'
 import { BookOpen, ExternalLink, Github, Images } from 'lucide-react'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { HackathonResults } from './HackathonResults'
 import { MediaCarousel } from './MediaCarousel'
 import { NavigationArrow } from './NavigationArrows'
 
@@ -180,184 +181,199 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 						duration: LANGUAGE_TRANSITION_CONFIG.textDuration / 1000,
 					},
 				}}
-				className="mx-auto max-h-[70vh] max-w-4xl overflow-y-auto rounded-xl border border-cyan-400/30 bg-black/40 p-4 backdrop-blur-sm sm:max-h-none sm:overflow-visible sm:p-8"
+				className={`mx-auto max-h-[70vh] max-w-4xl overflow-y-auto rounded-xl border border-cyan-400/30 bg-black/40 p-4 backdrop-blur-sm sm:p-8 ${project.hackathons ? 'portfolio-description sm:max-h-[calc(100dvh-10rem)]' : 'sm:max-h-none sm:overflow-visible'}`}
+				onWheel={
+					project.hackathons ? event => event.stopPropagation() : undefined
+				}
 			>
-				<div className="grid gap-4 sm:gap-8 lg:grid-cols-2">
-					{/* Left Column: Image/Video, Technologies, Links (on desktop only) */}
-					<div className="hidden flex-col gap-4 sm:gap-6 lg:flex">
-						{/* Project Preview - Video Carousel or Image */}
-						<div className="relative overflow-hidden rounded-lg">
-							{project.previewVideos && project.previewVideos.length > 0 ? (
-								<MediaCarousel
-									videos={project.previewVideos}
-									expandedVideos={project.expandedVideos}
-									alt={project.title}
-									isModalOpen={isGalleryOpen}
-									onModalOpenChange={setIsGalleryOpen}
-									isFocused={isFocused}
-								/>
-							) : (
-								<motion.img
-									src={project.imageUrl}
-									alt={project.title}
-									className="h-64 w-full object-cover transition-transform duration-300 hover:scale-105"
-									whileHover={{ scale: 1.05 }}
-									transition={{ duration: 0.3 }}
-									onError={e => {
-										// Fallback to CSS placeholder if image fails to load
-										const target = e.target as HTMLImageElement
-										target.style.display = 'none'
-										const parent = target.parentElement
-										if (
-											parent &&
-											!parent.querySelector('.fallback-placeholder')
-										) {
-											const fallback = document.createElement('div')
-											fallback.className =
-												'fallback-placeholder h-64 w-full bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-400/30 rounded-lg flex items-center justify-center'
-											fallback.innerHTML = `<span class="text-cyan-300 text-lg font-semibold">${project.title}</span>`
-											parent.appendChild(fallback)
-										}
-									}}
-								/>
-							)}
-							{project.status === 'pre-release' && (
-								<div className="absolute top-4 left-4 z-20 rounded-full bg-green-500/20 px-3 py-1 text-xs text-green-300 backdrop-blur-sm">
-									Pre-Release
+				{project.hackathons ? (
+					<HackathonResults
+						title={project.title}
+						description={project.description}
+						results={project.hackathons}
+					/>
+				) : (
+					<>
+						<div className="grid gap-4 sm:gap-8 lg:grid-cols-2">
+							{/* Left Column: Image/Video, Technologies, Links (on desktop only) */}
+							<div className="hidden flex-col gap-4 sm:gap-6 lg:flex">
+								{/* Project Preview - Video Carousel or Image */}
+								<div className="relative overflow-hidden rounded-lg">
+									{project.previewVideos && project.previewVideos.length > 0 ? (
+										<MediaCarousel
+											videos={project.previewVideos}
+											expandedVideos={project.expandedVideos}
+											alt={project.title}
+											isModalOpen={isGalleryOpen}
+											onModalOpenChange={setIsGalleryOpen}
+											isFocused={isFocused}
+										/>
+									) : (
+										<motion.img
+											src={project.imageUrl}
+											alt={project.title}
+											className="h-64 w-full object-cover transition-transform duration-300 hover:scale-105"
+											whileHover={{ scale: 1.05 }}
+											transition={{ duration: 0.3 }}
+											onError={e => {
+												// Fallback to CSS placeholder if image fails to load
+												const target = e.target as HTMLImageElement
+												target.style.display = 'none'
+												const parent = target.parentElement
+												if (
+													parent &&
+													!parent.querySelector('.fallback-placeholder')
+												) {
+													const fallback = document.createElement('div')
+													fallback.className =
+														'fallback-placeholder h-64 w-full bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-400/30 rounded-lg flex items-center justify-center'
+													fallback.innerHTML = `<span class="text-cyan-300 text-lg font-semibold">${project.title}</span>`
+													parent.appendChild(fallback)
+												}
+											}}
+										/>
+									)}
+									{project.status === 'pre-release' && (
+										<div className="absolute top-4 left-4 z-20 rounded-full bg-green-500/20 px-3 py-1 text-xs text-green-300 backdrop-blur-sm">
+											Pre-Release
+										</div>
+									)}
+									{project.status === 'in-progress' && (
+										<div className="absolute top-4 left-4 z-20 rounded-full bg-yellow-500/20 px-3 py-1 text-xs text-yellow-300 backdrop-blur-sm">
+											Under Development
+										</div>
+									)}
 								</div>
-							)}
-							{project.status === 'in-progress' && (
-								<div className="absolute top-4 left-4 z-20 rounded-full bg-yellow-500/20 px-3 py-1 text-xs text-yellow-300 backdrop-blur-sm">
-									Under Development
-								</div>
-							)}
-						</div>
 
-						{/* Technologies */}
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.8, delay: 0.6 }}
-						>
-							<h4 className="mb-2 text-xs font-semibold tracking-wider text-cyan-300 uppercase sm:text-sm">
-								Technologies
-							</h4>
-							<div className="flex flex-wrap gap-1.5 sm:gap-2">
-								{project.technologies.map((tech, techIndex) => (
-									<motion.span
-										key={tech}
-										className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-white/80 sm:px-3 sm:py-1 sm:text-sm"
-										initial={{ opacity: 0, scale: 0.8 }}
-										animate={{ opacity: 1, scale: 1 }}
-										transition={{
-											duration: 0.5,
-											delay: 0.8 + techIndex * 0.05,
-											ease: 'easeOut',
-										}}
-									>
-										{tech}
-									</motion.span>
-								))}
-							</div>
-						</motion.div>
-
-						{/* Project Links */}
-						<motion.div
-							className="flex flex-wrap gap-2 sm:gap-3"
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.8, delay: 1.0 }}
-						>
-							{project.links.map((link, linkIndex) =>
-								renderLink(link, linkIndex),
-							)}
-						</motion.div>
-					</div>
-
-					{/* Right Column: Title and Description */}
-					<div>
-						{/* Title - linked to website if available */}
-						{(() => {
-							const websiteLink = project.links.find(l => l.type === 'website')
-							return (
-								<motion.h3
-									className="font-exo2 mb-2 text-xl font-bold text-white sm:mb-4 sm:text-3xl"
+								{/* Technologies */}
+								<motion.div
 									initial={{ opacity: 0, y: 20 }}
 									animate={{ opacity: 1, y: 0 }}
-									transition={{ duration: 0.8, delay: 0.2 }}
+									transition={{ duration: 0.8, delay: 0.6 }}
 								>
-									{websiteLink ? (
-										<a
-											href={websiteLink.url}
-											target="_blank"
-											rel="noopener noreferrer"
-											className="group inline-flex items-center gap-2 transition-colors hover:text-cyan-300"
-										>
-											{project.title}
-											<ExternalLink
-												size={18}
-												className="text-cyan-400/60 transition-all group-hover:translate-x-0.5 group-hover:text-cyan-300"
-											/>
-										</a>
-									) : (
-										project.title
+									<h4 className="mb-2 text-xs font-semibold tracking-wider text-cyan-300 uppercase sm:text-sm">
+										Technologies
+									</h4>
+									<div className="flex flex-wrap gap-1.5 sm:gap-2">
+										{project.technologies.map((tech, techIndex) => (
+											<motion.span
+												key={tech}
+												className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-white/80 sm:px-3 sm:py-1 sm:text-sm"
+												initial={{ opacity: 0, scale: 0.8 }}
+												animate={{ opacity: 1, scale: 1 }}
+												transition={{
+													duration: 0.5,
+													delay: 0.8 + techIndex * 0.05,
+													ease: 'easeOut',
+												}}
+											>
+												{tech}
+											</motion.span>
+										))}
+									</div>
+								</motion.div>
+
+								{/* Project Links */}
+								<motion.div
+									className="flex flex-wrap gap-2 sm:gap-3"
+									initial={{ opacity: 0, y: 20 }}
+									animate={{ opacity: 1, y: 0 }}
+									transition={{ duration: 0.8, delay: 1.0 }}
+								>
+									{project.links.map((link, linkIndex) =>
+										renderLink(link, linkIndex),
 									)}
-								</motion.h3>
-							)
-						})()}
-						<motion.p
-							className="portfolio-description text-sm leading-relaxed whitespace-pre-line text-white/90 sm:max-h-[260px] sm:overflow-y-auto sm:pr-3 sm:text-lg lg:max-h-[420px]"
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.8, delay: 0.4 }}
-						>
-							{project.longDescription}
-						</motion.p>
-					</div>
-				</div>
+								</motion.div>
+							</div>
 
-				{/* Mobile/Medium: Technologies and Links (hidden on desktop, shown on mobile/medium) */}
-				<div className="mt-4 flex flex-col gap-4 sm:mt-6 sm:gap-6 lg:hidden">
-					{/* Technologies */}
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.8, delay: 0.6 }}
-					>
-						<h4 className="mb-2 text-xs font-semibold tracking-wider text-cyan-300 uppercase sm:text-sm">
-							Technologies
-						</h4>
-						<div className="flex flex-wrap gap-1.5 sm:gap-2">
-							{project.technologies.map((tech, techIndex) => (
-								<motion.span
-									key={tech}
-									className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-white/80 sm:px-3 sm:py-1 sm:text-sm"
-									initial={{ opacity: 0, scale: 0.8 }}
-									animate={{ opacity: 1, scale: 1 }}
-									transition={{
-										duration: 0.5,
-										delay: 0.8 + techIndex * 0.05,
-										ease: 'easeOut',
-									}}
+							{/* Right Column: Title and Description */}
+							<div>
+								{/* Title - linked to website if available */}
+								{(() => {
+									const websiteLink = project.links.find(
+										l => l.type === 'website',
+									)
+									return (
+										<motion.h3
+											className="font-exo2 mb-2 text-xl font-bold text-white sm:mb-4 sm:text-3xl"
+											initial={{ opacity: 0, y: 20 }}
+											animate={{ opacity: 1, y: 0 }}
+											transition={{ duration: 0.8, delay: 0.2 }}
+										>
+											{websiteLink ? (
+												<a
+													href={websiteLink.url}
+													target="_blank"
+													rel="noopener noreferrer"
+													className="group inline-flex items-center gap-2 transition-colors hover:text-cyan-300"
+												>
+													{project.title}
+													<ExternalLink
+														size={18}
+														className="text-cyan-400/60 transition-all group-hover:translate-x-0.5 group-hover:text-cyan-300"
+													/>
+												</a>
+											) : (
+												project.title
+											)}
+										</motion.h3>
+									)
+								})()}
+								<motion.p
+									className="portfolio-description text-sm leading-relaxed whitespace-pre-line text-white/90 sm:max-h-[260px] sm:overflow-y-auto sm:pr-3 sm:text-lg lg:max-h-[420px]"
+									initial={{ opacity: 0, y: 20 }}
+									animate={{ opacity: 1, y: 0 }}
+									transition={{ duration: 0.8, delay: 0.4 }}
 								>
-									{tech}
-								</motion.span>
-							))}
+									{project.longDescription}
+								</motion.p>
+							</div>
 						</div>
-					</motion.div>
 
-					{/* Project Links */}
-					<motion.div
-						className="flex flex-wrap gap-2 sm:gap-3"
-						initial={{ opacity: 0, y: 20 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.8, delay: 1.0 }}
-					>
-						{project.links.map((link, linkIndex) =>
-							renderLink(link, linkIndex),
-						)}
-					</motion.div>
-				</div>
+						{/* Mobile/Medium: Technologies and Links (hidden on desktop, shown on mobile/medium) */}
+						<div className="mt-4 flex flex-col gap-4 sm:mt-6 sm:gap-6 lg:hidden">
+							{/* Technologies */}
+							<motion.div
+								initial={{ opacity: 0, y: 20 }}
+								animate={{ opacity: 1, y: 0 }}
+								transition={{ duration: 0.8, delay: 0.6 }}
+							>
+								<h4 className="mb-2 text-xs font-semibold tracking-wider text-cyan-300 uppercase sm:text-sm">
+									Technologies
+								</h4>
+								<div className="flex flex-wrap gap-1.5 sm:gap-2">
+									{project.technologies.map((tech, techIndex) => (
+										<motion.span
+											key={tech}
+											className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-white/80 sm:px-3 sm:py-1 sm:text-sm"
+											initial={{ opacity: 0, scale: 0.8 }}
+											animate={{ opacity: 1, scale: 1 }}
+											transition={{
+												duration: 0.5,
+												delay: 0.8 + techIndex * 0.05,
+												ease: 'easeOut',
+											}}
+										>
+											{tech}
+										</motion.span>
+									))}
+								</div>
+							</motion.div>
+
+							{/* Project Links */}
+							<motion.div
+								className="flex flex-wrap gap-2 sm:gap-3"
+								initial={{ opacity: 0, y: 20 }}
+								animate={{ opacity: 1, y: 0 }}
+								transition={{ duration: 0.8, delay: 1.0 }}
+							>
+								{project.links.map((link, linkIndex) =>
+									renderLink(link, linkIndex),
+								)}
+							</motion.div>
+						</div>
+					</>
+				)}
 			</motion.div>
 		</AnimatePresence>
 	)

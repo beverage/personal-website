@@ -53,6 +53,43 @@
 				"tryQuiz": "Essayer le quiz",
 				"apiDocs": "Documentation API"
 			}
+		},
+		"hackathons": {
+			"title": "Hackathons et Challenges",
+			"description": "Quatre projets, trois podiums. Septembre–octobre 2026.",
+			"longDescription": "Quatre projets, trois podiums. Septembre–octobre 2026.",
+			"links": {},
+			"repositoryLabel": "Voir le dépôt",
+			"entries": {
+				"callable": {
+					"title": "CallAble",
+					"result": "2e place",
+					"date": "24–26 oct. 2026",
+					"event": "DevDay Exchange Paris · Hexa × OpenAI Codex Ambassadors",
+					"description": "Appels par IA et interprétation en direct, avec validation imposée par le code pour toute affirmation sur l’utilisateur. Équipe de quatre."
+				},
+				"launchpilot": {
+					"title": "LaunchPilot",
+					"result": "Top 8 / ~90",
+					"date": "22 oct. 2026",
+					"event": "Accel AI Innovate Paris",
+					"description": "Anticipe les ruptures en apprenant les délais fournisseurs. Opérationnel en deux heures ; 118 ruptures sur 120 datées à une semaine près, contre 92 sans mémoire."
+				},
+				"mirrorVoice": {
+					"title": "Mirror voice · Levelang",
+					"result": "1re place",
+					"date": "20 oct. 2026",
+					"event": "Gradium × Active Builders · Challenge en ligne",
+					"description": "En solo : les traductions Levelang dans votre voix clonée, avec débit adapté au niveau, choix d’accent et surlignage mot à mot."
+				},
+				"afterflow": {
+					"title": "Afterflow",
+					"result": "3e place",
+					"date": "26 sept. 2026",
+					"event": "{Tech: Europe} AI Gaming Hack · Voodoo × Gradium",
+					"description": "Un jeu de descente de rivière piloté par la voix, créé à quatre en huit heures. J’ai géré l’IA, le dépôt, le déploiement et la démo."
+				}
+			}
 		}
 	}
 }

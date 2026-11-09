@@ -9,7 +9,7 @@ const { projects } = portfolioData
 describe('Portfolio Data', () => {
 	describe('projects array', () => {
 		it('should contain projects with valid structure', () => {
-			expect(projects).toHaveLength(2)
+			expect(projects).toHaveLength(3)
 
 			projects.forEach(project => {
 				expect(project).toHaveProperty('id')
@@ -17,7 +17,9 @@ describe('Portfolio Data', () => {
 				expect(project).toHaveProperty('description')
 				expect(project).toHaveProperty('longDescription')
 				expect(project).toHaveProperty('technologies')
-				expect(project).toHaveProperty('imageUrl')
+				if (!project.hackathons) {
+					expect(project.imageUrl).toBeTruthy()
+				}
 				expect(project).toHaveProperty('links')
 				expect(project).toHaveProperty('status')
 			})
@@ -46,14 +48,16 @@ describe('Portfolio Data', () => {
 			})
 		})
 
-		it('should have non-empty technology arrays', () => {
-			projects.forEach(project => {
-				expect(project.technologies.length).toBeGreaterThan(0)
-				project.technologies.forEach(tech => {
-					expect(tech).toBeTruthy()
-					expect(typeof tech).toBe('string')
+		it('should have non-empty technology arrays for individual projects', () => {
+			projects
+				.filter(project => !project.hackathons)
+				.forEach(project => {
+					expect(project.technologies.length).toBeGreaterThan(0)
+					project.technologies.forEach(tech => {
+						expect(tech).toBeTruthy()
+						expect(typeof tech).toBe('string')
+					})
 				})
-			})
 		})
 	})
 
@@ -75,11 +79,35 @@ describe('Portfolio Data', () => {
 			expect(levelang.status).toBe('pre-release')
 		})
 
-		it('should have AI Language Quiz Generator as second project', () => {
-			const quizGenerator = projects[1]
+		it('should have Language Quiz Service as the last project', () => {
+			const quizGenerator = projects[2]
 			expect(quizGenerator.id).toBe('language-quiz-service')
 			expect(quizGenerator.title).toBe('Language Quiz Service')
 			expect(quizGenerator.technologies).toContain('OpenAI')
 		})
+
+		it.each(['en', 'fr'] as const)(
+			'should group four localized hackathon results as the second project (%s)',
+			language => {
+				const hackathons = getTranslatedPortfolioData(language).projects[1]
+				expect(hackathons.id).toBe('hackathons')
+				expect(hackathons.hackathons).toHaveLength(4)
+				for (const entry of hackathons.hackathons!) {
+					for (const text of [
+						entry.title,
+						entry.result,
+						entry.date,
+						entry.event,
+						entry.description,
+						entry.repositoryLabel,
+					]) {
+						expect(text).toBeTruthy()
+					}
+					expect(entry.repositoryUrl).toMatch(
+						/^https:\/\/github.com\/beverage\//,
+					)
+				}
+			},
+		)
 	})
 })

@@ -60,6 +60,31 @@ const baseProjects = [
 		translationKey: 'levelang' as const,
 	},
 	{
+		id: 'hackathons',
+		technologies: [],
+		links: [],
+		status: 'completed' as const,
+		translationKey: 'hackathons' as const,
+		hackathons: [
+			{
+				key: 'callable' as const,
+				repositoryUrl: 'https://github.com/beverage/callableai',
+			},
+			{
+				key: 'launchpilot' as const,
+				repositoryUrl: 'https://github.com/beverage/launchpilot',
+			},
+			{
+				key: 'mirrorVoice' as const,
+				repositoryUrl: 'https://github.com/beverage/levelang-voice',
+			},
+			{
+				key: 'afterflow' as const,
+				repositoryUrl: 'https://github.com/beverage/afterflow',
+			},
+		],
+	},
+	{
 		id: 'language-quiz-service',
 		technologies: [
 			'Python',
@@ -119,6 +144,11 @@ export const getTranslatedPortfolioData = (
 				type: link.type,
 			})),
 			status: project.status,
+			hackathons: project.hackathons?.map(entry => ({
+				...t.hackathons.entries[entry.key],
+				repositoryUrl: entry.repositoryUrl,
+				repositoryLabel: t.hackathons.repositoryLabel,
+			})),
 		}
 	})
 

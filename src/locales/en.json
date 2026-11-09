@@ -53,6 +53,43 @@
 				"tryQuiz": "Try a Quiz",
 				"apiDocs": "API Documentation"
 			}
+		},
+		"hackathons": {
+			"title": "Hackathons & Challenges",
+			"description": "Four builds, three podium finishes. September–October 2026.",
+			"longDescription": "Four builds, three podium finishes. September–October 2026.",
+			"links": {},
+			"repositoryLabel": "View repository",
+			"entries": {
+				"callable": {
+					"title": "CallAble",
+					"result": "2nd place",
+					"date": "24–26 Oct 2026",
+					"event": "DevDay Exchange Paris · Hexa × OpenAI Codex Ambassadors",
+					"description": "AI phone calls and live interpreting, with code-enforced approval for every statement about the user. Team of four."
+				},
+				"launchpilot": {
+					"title": "LaunchPilot",
+					"result": "Top 8 / ~90",
+					"date": "22 Oct 2026",
+					"event": "Accel AI Innovate Paris",
+					"description": "Predicts stockouts from learned supplier lead times. Live in two hours; 118/120 stockouts dated within a week, versus 92 without memory."
+				},
+				"mirrorVoice": {
+					"title": "Mirror voice · Levelang",
+					"result": "1st place",
+					"date": "20 Oct 2026",
+					"event": "Gradium × Active Builders · Online challenge",
+					"description": "Solo: Levelang translations in your cloned voice, with level-calibrated speed, an accent picker and word highlighting."
+				},
+				"afterflow": {
+					"title": "Afterflow",
+					"result": "3rd place",
+					"date": "26 Sep 2026",
+					"event": "{Tech: Europe} AI Gaming Hack · Voodoo × Gradium",
+					"description": "A voice-driven river-runner, built by four in eight hours. I owned AI wiring, the repo, deployment and demo."
+				}
+			}
 		}
 	}
 }

@@ -67,6 +67,10 @@ const baseProjects = [
 		translationKey: 'hackathons' as const,
 		hackathons: [
 			{
+				key: 'voiceToMap' as const,
+				repositoryUrl: 'https://github.com/beverage/edth-hackathon',
+			},
+			{
 				key: 'callable' as const,
 				repositoryUrl: 'https://github.com/beverage/callableai',
 			},

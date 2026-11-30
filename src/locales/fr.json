@@ -56,11 +56,18 @@
 		},
 		"hackathons": {
 			"title": "Hackathons et Challenges",
-			"description": "Quatre projets, trois podiums. Septembre–octobre 2026.",
-			"longDescription": "Quatre projets, trois podiums. Septembre–octobre 2026.",
+			"description": "Cinq projets, trois podiums. Septembre–novembre 2026.",
+			"longDescription": "Cinq projets, trois podiums. Septembre–novembre 2026.",
 			"links": {},
 			"repositoryLabel": "Voir le dépôt",
 			"entries": {
+				"voiceToMap": {
+					"title": "Voice-to-Map",
+					"result": "Finaliste",
+					"date": "20–22 nov. 2026",
+					"event": "European Defense Tech Hackathon Paris · Défi Lysk · 50 équipes",
+					"description": "Des comptes rendus radio dictés en anglais, français ou ukrainien deviennent des positions en direct sur une carte de poste de commandement. Chaque position est tirée des données cartographiques, jamais générée par le modèle. Fonctionne hors ligne sur un seul portable. Équipe de quatre ; j’ai géré le cœur, l’app mobile, le mode hors ligne et les évaluations."
+				},
 				"callable": {
 					"title": "CallAble",
 					"result": "2e place",

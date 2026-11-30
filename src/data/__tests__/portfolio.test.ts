@@ -87,11 +87,11 @@ describe('Portfolio Data', () => {
 		})
 
 		it.each(['en', 'fr'] as const)(
-			'should group four localized hackathon results as the second project (%s)',
+			'should group five localized hackathon results as the second project (%s)',
 			language => {
 				const hackathons = getTranslatedPortfolioData(language).projects[1]
 				expect(hackathons.id).toBe('hackathons')
-				expect(hackathons.hackathons).toHaveLength(4)
+				expect(hackathons.hackathons).toHaveLength(5)
 				for (const entry of hackathons.hackathons!) {
 					for (const text of [
 						entry.title,

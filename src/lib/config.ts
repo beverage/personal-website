@@ -28,18 +28,24 @@ const ConfigSchema = z.object({
 
 export type Config = z.infer<typeof ConfigSchema>
 
+// An empty variable counts as unset: .env.production declares the profile
+// keys with blank values, and the real values come from the deploy platform.
+function readEnv(name: string): string | undefined {
+	return process.env[name] || undefined
+}
+
 // Parse environment variables (server-side, can read any env vars)
 function parseConfig(): Config {
 	const rawConfig = {
 		// Read your existing deployment variables (no NEXT_PUBLIC_ needed server-side)
-		githubUrl: process.env.GITHUB_PROFILE_URL,
-		linkedinUrl: process.env.LINKEDIN_PROFILE_URL,
-		instagramUrl: process.env.INSTAGRAM_PROFILE_URL,
-		emailAddress: process.env.CONTACT_EMAIL_ADDRESS,
-		cvUrl: process.env.CV_URL,
-		contactRelayUrl: process.env.CONTACT_RELAY_URL,
-		contactRelayToken: process.env.CONTACT_RELAY_TOKEN,
-		supabaseAnonKey: process.env.SUPABASE_ANON_KEY,
+		githubUrl: readEnv('GITHUB_PROFILE_URL'),
+		linkedinUrl: readEnv('LINKEDIN_PROFILE_URL'),
+		instagramUrl: readEnv('INSTAGRAM_PROFILE_URL'),
+		emailAddress: readEnv('CONTACT_EMAIL_ADDRESS'),
+		cvUrl: readEnv('CV_URL'),
+		contactRelayUrl: readEnv('CONTACT_RELAY_URL'),
+		contactRelayToken: readEnv('CONTACT_RELAY_TOKEN'),
+		supabaseAnonKey: readEnv('SUPABASE_ANON_KEY'),
 	}
 
 	try {

@@ -15,6 +15,17 @@ describe('config', () => {
 		expect(cvUrl).toBe('/cv/test.pdf')
 	})
 
+	it('treats empty env vars as unset', async () => {
+		process.env.GITHUB_PROFILE_URL = ''
+		process.env.LINKEDIN_PROFILE_URL = ''
+		process.env.INSTAGRAM_PROFILE_URL = ''
+		process.env.CONTACT_EMAIL_ADDRESS = ''
+		vi.resetModules()
+		const fresh = await import('../config')
+		expect(fresh.config.githubUrl).toBeUndefined()
+		expect(fresh.getSocialLinks()).toEqual([])
+	})
+
 	it('builds social links from env', async () => {
 		process.env.GITHUB_PROFILE_URL = 'https://github.com/test'
 		process.env.LINKEDIN_PROFILE_URL = 'https://linkedin.com/in/test'

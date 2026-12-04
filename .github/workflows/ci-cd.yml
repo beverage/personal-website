@@ -51,11 +51,11 @@ jobs:
           path: storybook-static/
           retention-days: 7
 
-  # 🎭 E2E Tests Job - Run Playwright tests (optional, runs if tests exist)
+  # 🎭 E2E Tests Job - Playwright smoke tests against a production build.
+  # Not a deploy gate: deploy needs only the test job.
   e2e-test:
     name: 🎭 E2E Tests
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' # Only run E2E on push, not PRs
 
     steps:
       - name: 📥 Checkout code
@@ -71,11 +71,10 @@ jobs:
         run: npm ci
 
       - name: 🎭 Install Playwright browsers
-        run: npx playwright install --with-deps
+        run: npx playwright install --with-deps chromium
 
       - name: 🎭 Run Playwright tests
         run: npx playwright test
-        continue-on-error: true # Don't fail deployment if E2E tests fail
 
       - name: 📸 Upload Playwright report
         uses: actions/upload-artifact@v4

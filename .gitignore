@@ -56,3 +56,7 @@ starfield-loop.gif
 
 # claude code machine-local settings
 .claude/settings.local.json
+
+# Playwright
+/playwright-report/
+/test-results/
